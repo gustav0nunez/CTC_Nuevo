@@ -1,9 +1,8 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace CTC_Nuevo.Migrations
+namespace Persistencia.Migrations
 {
     /// <inheritdoc />
     public partial class migracionInicial : Migration

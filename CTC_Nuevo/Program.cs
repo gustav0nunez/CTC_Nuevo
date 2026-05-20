@@ -1,5 +1,8 @@
-using CTC.Sitio.Data;
+using Dominio.Repositories;
+using Dominio.Services;
 using Microsoft.EntityFrameworkCore;
+using Persistencia.Data;
+using Persistencia.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("miConexion")));
+builder.Services.AddScoped<IPersonaRepository, PersonaRepository>();
+builder.Services.AddScoped<PersonaService>();
 
 
 var app = builder.Build();

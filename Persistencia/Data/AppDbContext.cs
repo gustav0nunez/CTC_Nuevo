@@ -1,13 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using CTC.Sitio.Models;
+﻿using Dominio.Entities;
+using Microsoft.EntityFrameworkCore;
 
 
 
 
-namespace CTC.Sitio.Data
-   
+namespace Persistencia.Data
 {
+
+
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
@@ -17,4 +17,5 @@ namespace CTC.Sitio.Data
 
         public DbSet<Persona> Personas { get; set; }
     }
+
 }

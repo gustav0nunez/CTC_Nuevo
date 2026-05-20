@@ -1,4 +1,4 @@
-﻿namespace CTC.Sitio.Models
+﻿namespace Dominio.Entities
 {
     public class Persona
     {

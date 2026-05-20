@@ -22,7 +22,6 @@
                 @Html.DisplayNameFor(model => model.Matrícula)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Propietario.Apellido)
                 @Html.DisplayNameFor(model => model.Propietario)
             </th>
             <th></th>
@@ -41,7 +40,9 @@
                 @Html.DisplayFor(modelItem => item.Matrícula)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Propietario.Id)
+                @Html.DisplayFor(modelItem => item.Propietario!.Apellido),
+                    @Html.DisplayFor(modelItem => item.Propietario!.Nombre)
+
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace CTC.Sitio.Models
+namespace Dominio.Entities
 {
     public class Vehiculo
     {
@@ -10,8 +10,8 @@ namespace CTC.Sitio.Models
         public string Matrícula { get; set; }
 
         public Persona? Propietario { get; set; }
-        
-       [ForeignKey("Propietario")]
+
+        [ForeignKey("Propietario")]
         public int? PropietarioId { get; set; }
     }
 }

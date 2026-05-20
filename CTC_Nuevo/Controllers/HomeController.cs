@@ -1,6 +1,6 @@
-using System.Diagnostics;
 using CTC_Nuevo.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace CTC_Nuevo.Controllers
 {

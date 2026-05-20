@@ -1,28 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Dominio.Entities;
+using Dominio.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using CTC.Sitio.Data;
-using CTC.Sitio.Models;
 
 namespace CTC_Nuevo.Controllers
 {
     public class PersonasController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly PersonaService personaService;
 
-        public PersonasController(AppDbContext context)
+        public PersonasController(PersonaService personaService)
         {
-            _context = context;
+            this.personaService = personaService;
         }
 
         // GET: Personas
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Personas.ToListAsync());
+            return View(await personaService.ObtenerPersonas());
         }
 
         // GET: Personas/Details/5
@@ -33,8 +27,7 @@ namespace CTC_Nuevo.Controllers
                 return NotFound();
             }
 
-            var persona = await _context.Personas
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var persona = await personaService.ObtenerPersona(id.Value);
             if (persona == null)
             {
                 return NotFound();
@@ -58,8 +51,7 @@ namespace CTC_Nuevo.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(persona);
-                await _context.SaveChangesAsync();
+                await personaService.AgregarPersona(persona);
                 return RedirectToAction(nameof(Index));
             }
             return View(persona);
@@ -73,11 +65,9 @@ namespace CTC_Nuevo.Controllers
                 return NotFound();
             }
 
-            var persona = await _context.Personas.FindAsync(id);
-            if (persona == null)
-            {
-                return NotFound();
-            }
+            var persona = await personaService.ObtenerPersona(id.Value);
+            if (persona == null) return NotFound();
+
             return View(persona);
         }
 
@@ -95,22 +85,7 @@ namespace CTC_Nuevo.Controllers
 
             if (ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(persona);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!PersonaExists(persona.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+                await personaService.ModificarPersona(persona);
                 return RedirectToAction(nameof(Index));
             }
             return View(persona);
@@ -119,17 +94,10 @@ namespace CTC_Nuevo.Controllers
         // GET: Personas/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var persona = await _context.Personas
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (persona == null)
-            {
-                return NotFound();
-            }
+            var persona = await personaService.ObtenerPersona(id.Value);
+            if (persona == null) return NotFound();
 
             return View(persona);
         }
@@ -139,19 +107,16 @@ namespace CTC_Nuevo.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var persona = await _context.Personas.FindAsync(id);
-            if (persona != null)
-            {
-                _context.Personas.Remove(persona);
-            }
 
-            await _context.SaveChangesAsync();
+            await personaService.EliminarPersona(id);
             return RedirectToAction(nameof(Index));
         }
 
-        private bool PersonaExists(int id)
+        private async Task<bool> PersonaExists(int id)
         {
-            return _context.Personas.Any(e => e.Id == id);
+            var persona = await personaService.ObtenerPersona(id);
+            return persona != null;
         }
     }
 }
+
